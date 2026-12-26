@@ -3,16 +3,15 @@ import { NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   UserRound,
-  BriefcaseBusiness,
-  GraduationCap,
-  BookOpen,
   ShieldCheck,
   LogOut,
   Compass,
   ChevronRight,
   Sparkles,
   X,
+  BookOpen,
 } from "lucide-react";
+
 import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { getStudentTrack, trackDetails } from "../utils/studentTrack";
@@ -53,9 +52,12 @@ export default function Sidebar({ isMobileOpen, onClose }) {
 
   return (
     <aside
+      aria-label="Main navigation"
+      aria-hidden={!isMobileOpen}
       className={`
         one-stop-sidebar fixed inset-y-0 left-0 z-50
-        flex w-[280px] max-w-[85vw] shrink-0 flex-col
+        flex h-[100dvh] w-[280px] max-w-[85vw] shrink-0 flex-col
+        overflow-hidden overscroll-contain touch-pan-y
         border-r border-slate-200 bg-white
         shadow-xl transition-transform duration-300 ease-in-out
         md:sticky md:top-0 md:z-auto md:h-screen md:w-[272px]
@@ -68,12 +70,13 @@ export default function Sidebar({ isMobileOpen, onClose }) {
       `}
     >
       {/* Sidebar main section */}
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pb-4 pt-5 sm:px-5 md:px-5 md:pt-7">
+      <div className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain touch-pan-y px-4 pb-4 pt-5 sm:px-5 md:px-5 md:pt-7">
 
         {/* Logo and mobile close button */}
         <div className="mb-8 flex items-center justify-between">
 
           <button
+            type="button"
             onClick={() => {
               onClose?.();
               navigate("/dashboard");
@@ -88,6 +91,7 @@ export default function Sidebar({ isMobileOpen, onClose }) {
               <span className="block text-[21px] font-extrabold text-slate-950">
                 One Stop<span className="text-indigo-600">.</span>
               </span>
+
               <span className="mt-0.5 block text-[11px] font-medium text-slate-400">
                 YOUR FUTURE, IN FOCUS
               </span>
@@ -154,6 +158,7 @@ export default function Sidebar({ isMobileOpen, onClose }) {
           </p>
 
           <button
+            type="button"
             onClick={() => {
               onClose?.();
               navigate(details.path);
@@ -201,6 +206,7 @@ export default function Sidebar({ isMobileOpen, onClose }) {
         </NavLink>
 
         <button
+          type="button"
           onClick={handleLogout}
           className="mt-2 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-500 transition hover:bg-rose-50 hover:text-rose-600"
         >

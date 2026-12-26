@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Menu, Sparkles } from "lucide-react";
 import Sidebar from "./Sidebar";
@@ -18,19 +18,39 @@ export default function AppLayout({ children }) {
   const location = useLocation();
   const pageName = pageNames[location.pathname] || "Your workspace";
 
-  // Controls the mobile sidebar
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+
+  // Lock background scrolling while mobile sidebar is open
+  useEffect(() => {
+    if (!isMobileOpen) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+    };
+  }, [isMobileOpen]);
+
+  // Close mobile sidebar when navigating to another page
+  useEffect(() => {
+    setIsMobileOpen(false);
+  }, [location.pathname]);
 
   return (
     <div className="min-h-screen bg-[#f7f8fc] md:flex">
 
-      {/* Mobile sidebar overlay */}
+      {/* Mobile sidebar backdrop */}
       {isMobileOpen && (
         <button
           type="button"
           aria-label="Close navigation menu"
           onClick={() => setIsMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 z-40 cursor-default bg-slate-950/40 backdrop-blur-sm md:hidden"
         />
       )}
 
@@ -41,7 +61,10 @@ export default function AppLayout({ children }) {
       />
 
       {/* Main content */}
-      <main className="min-w-0 flex-1 md:h-screen md:overflow-y-auto">
+      <main
+        inert={isMobileOpen}
+        className="min-w-0 flex-1 md:h-screen md:overflow-y-auto"
+      >
 
         {/* Header */}
         <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-xl sm:px-7 lg:px-10">
