@@ -1,5 +1,7 @@
 # One Stop – Personalized Career and Education Advisor
 
+🌐 **Live Demo:** [One Stop – Personalized Career and Education Advisor](https://onestop-career-education.netlify.app/)
+
 A MERN application that helps students maintain an education profile, explore career directions, discover colleges and follow structured learning paths.
 
 ## Features
